@@ -33,7 +33,7 @@ class HomeScreen extends StatelessWidget {
               SizedBox(height: 20),
               Text(
                 'Welcome to Network Tool App',
-                style: TextStyle(fontSize: 20,),
+                style: TextStyle(fontSize: 20,fontWeight: FontWeight.bold),
                 textAlign: TextAlign.center,
               ),
               SizedBox(height: 30),
