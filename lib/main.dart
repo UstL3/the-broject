@@ -36,6 +36,21 @@ class HomeScreen extends StatelessWidget {
                 style: TextStyle(fontSize: 20,),
                 textAlign: TextAlign.center,
               ),
+              SizedBox(height: 30),
+              ElevatedButton.icon(
+                icon: Icon(Icons.arrow_forward),
+                label: Text('Open Network Tool'),
+                style: ElevatedButton.styleFrom(
+                  padding: EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+                  
+                ),
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (gg) => NetworkToolScreen()),
+                  );
+                },
+              ),
             ],
           ),
         ),
