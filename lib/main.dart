@@ -29,7 +29,7 @@ class HomeScreen extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(Icons.network_check,),
+              Icon(Icons.network_check,size: 100,color: Colors.blue,),
               SizedBox(height: 20),
               Text(
                 'Welcome to Network Tool App',
@@ -42,7 +42,7 @@ class HomeScreen extends StatelessWidget {
                 label: Text('Open Network Tool'),
                 style: ElevatedButton.styleFrom(
                   padding: EdgeInsets.symmetric(horizontal: 20, vertical: 15),
-                  
+
                 ),
                 onPressed: () {
                   Navigator.push(
