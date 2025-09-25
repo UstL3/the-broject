@@ -42,7 +42,7 @@ class HomeScreen extends StatelessWidget {
                 label: Text('Open Network Tool'),
                 style: ElevatedButton.styleFrom(
                   padding: EdgeInsets.symmetric(horizontal: 20, vertical: 15),
-
+                   textStyle: TextStyle(fontSize: 18)
                 ),
                 onPressed: () {
                   Navigator.push(
