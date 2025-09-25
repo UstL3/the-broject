@@ -31,6 +31,11 @@ class HomeScreen extends StatelessWidget {
             children: [
               Icon(Icons.network_check,),
               SizedBox(height: 20),
+              Text(
+                'Welcome to Network Tool App',
+                style: TextStyle(fontSize: 20,),
+                textAlign: TextAlign.center,
+              ),
             ],
           ),
         ),
