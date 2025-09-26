@@ -95,4 +95,32 @@ class _NetworkToolScreenState extends State<NetworkToolScreen> {
     });
   }
 
+  // دالة port
+  void scanPort() async {
+    final ip = ipController.text.trim();
+    final port = int.tryParse(portController.text.trim());
+    if (ip.isEmpty || port == null) return;
+
+    setState(() {
+      portResult = 'Scanning port $port...';
+      isScanningPort = true;
+    });
+
+    try {
+      final socket = await Socket.connect(ip, port, timeout: Duration(seconds: 2));
+      socket.destroy();
+      setState(() {
+        portResult = 'Port $port is OPEN';
+      });
+    } catch (e) {
+      setState(() {
+        portResult = 'Port $port is CLOSED';
+      });
+    } finally {
+      setState(() {
+        isScanningPort = false;
+      });
+    }
+  }
+
 }
