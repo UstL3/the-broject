@@ -170,6 +170,46 @@ class _NetworkToolScreenState extends State<NetworkToolScreen> {
       ),
     );
   }
+  Widget buildPortScanSection() {
+    return Card(
+      elevation: 4,
+      margin: EdgeInsets.symmetric(vertical: 10),
+      child: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('Port Scanner', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+            SizedBox(height: 10),
+            TextField(
+              controller: portController,
+              keyboardType: TextInputType.number,
+              decoration: InputDecoration(
+                labelText: 'Enter Port Number',
+                border: OutlineInputBorder(),
+              ),
+            ),
+            SizedBox(height: 10),
+            ElevatedButton(
+              onPressed: isScanningPort ? null : scanPort,
+              child: isScanningPort ? CircularProgressIndicator(color: Colors.white) : Text('Scan Port'),
+            ),
+            SizedBox(height: 10),
+            Text('Result:', style: TextStyle(fontWeight: FontWeight.bold)),
+            SizedBox(height: 5),
+            Container(
+              padding: EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                border: Border.all(color: Colors.grey),
+                borderRadius: BorderRadius.circular(5),
+              ),
+              child: Text(portResult),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 
 
 }
