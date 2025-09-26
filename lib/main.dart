@@ -64,3 +64,14 @@ class NetworkToolScreen extends StatefulWidget {
   @override
   _NetworkToolScreenState createState() => _NetworkToolScreenState();
 }
+
+class _NetworkToolScreenState extends State<NetworkToolScreen> {
+  final TextEditingController ipController = TextEditingController();
+  final TextEditingController portController = TextEditingController();
+  List<String> pingResults = [];
+  String portResult = '';
+  bool isPinging = false;
+  bool isScanningPort = false;
+
+
+}
