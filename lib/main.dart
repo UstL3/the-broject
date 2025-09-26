@@ -73,5 +73,26 @@ class _NetworkToolScreenState extends State<NetworkToolScreen> {
   bool isPinging = false;
   bool isScanningPort = false;
 
+  //دالة ping
+  void performPing() async {
+    final ip = ipController.text.trim();
+    if (ip.isEmpty) return;
+
+    setState(() {
+      pingResults.clear();
+      isPinging = true;
+    });
+
+    final ping = Ping(ip, count: 4);
+    await for (final event in ping.stream) {
+      setState(() {
+        pingResults.add('${event.response?.time?.inMilliseconds ?? 'timeout'} ms');
+      });
+    }
+
+    setState(() {
+      isPinging = false;
+    });
+  }
 
 }
