@@ -125,4 +125,51 @@ class _NetworkToolScreenState extends State<NetworkToolScreen> {
 
   //تم الدمج
 
+  Widget buildPingSection() {
+    return Card(
+      elevation: 4,
+      margin: EdgeInsets.symmetric(vertical: 10),
+      child: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('Ping Tool', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+            SizedBox(height: 10),
+            TextField(
+              controller: ipController,
+              decoration: InputDecoration(
+                labelText: 'Enter IP Address',
+                border: OutlineInputBorder(),
+              ),
+            ),
+            SizedBox(height: 10),
+            ElevatedButton(
+              onPressed: isPinging ? null : performPing,
+              child: isPinging ? CircularProgressIndicator(color: Colors.white) : Text('Ping'),
+            ),
+            SizedBox(height: 10),
+            Text('Results:', style: TextStyle(fontWeight: FontWeight.bold)),
+            SizedBox(height: 5),
+            Container(
+              height: 120,
+              decoration: BoxDecoration(
+                border: Border.all(color: Colors.grey),
+                borderRadius: BorderRadius.circular(5),
+              ),
+              child: ListView.builder(
+                itemCount: pingResults.length,
+                itemBuilder: (hh, index) => Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 2, horizontal: 5),
+                  child: Text(pingResults[index]),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+
 }
