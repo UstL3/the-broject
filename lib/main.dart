@@ -58,3 +58,9 @@ class HomeScreen extends StatelessWidget {
     );
   }
 }
+
+class NetworkToolScreen extends StatefulWidget {
+  const NetworkToolScreen ({super.key});
+  @override
+  _NetworkToolScreenState createState() => _NetworkToolScreenState();
+}
