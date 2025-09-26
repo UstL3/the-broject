@@ -210,6 +210,20 @@ class _NetworkToolScreenState extends State<NetworkToolScreen> {
       ),
     );
   }
-
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('Network Tool')),
+      body: SingleChildScrollView(
+        padding: EdgeInsets.all(16),
+        child: Column(
+          children: [
+            buildPingSection(),
+            buildPortScanSection(),
+          ],
+        ),
+      ),
+    );
+  }
 
 }
